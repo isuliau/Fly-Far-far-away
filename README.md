@@ -1,8 +1,13 @@
 # About:
-This game is about being an alien going from planet to planet escaping space monsters. The concept was inspired by the topic for the week and the game "John Gleep", highly recommended.
+This game is about being an alien going from planet to planet escaping space monsters. The concept was inspired by the topic for the week and the game "John Gleep", highly recommended. 
 
+The game was coded in C# using Unity Engine. The Sprites were not made by me but I am under legal ownership of them so there should be no issue (I asked someone with more experience in art to draw them).
+
+Overall a good learning experience to understand concepts like BFS, tiles and tilesets and a better use for functions.
+
+Keep in mind the game is mostly unfinished so there could be bugs and unfinished sections. Note that there will be multiple weeks of submissions regarding this project.
 # Controls:
-WASD or arrow keys to move in menu, E to go enter a level.
+WASD or arrow keys to move in menu, E to go enter a level. 
 
 # How to Run: 
 
