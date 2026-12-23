@@ -50,13 +50,19 @@ public class forkerEnemy : MonoBehaviour
     if(close) {player.GetComponent<PlayerMovement>().Moveenabled = false;lost.SetActive(true);}
 
         }
-    
+    public void MoveorInattack()
+    {
+        currplayerposition = player.GetComponent<PlayerMovement>().currcell;
+        foreach (var s in dirs) redtm.SetTile(s+myposnow,null);
+    }
 
     Vector3Int? GetNextStep(Vector3Int start, Vector3Int goal)
     {
         var occupied = new HashSet<Vector3Int>();
         foreach (var e in FindObjectsByType<forkerEnemy>(FindObjectsSortMode.None))
             if (e != this) occupied.Add(tilemap.WorldToCell(e.transform.position));
+        foreach (var e in FindObjectsByType<SmasherEnemy>(FindObjectsSortMode.None))
+            occupied.Add(tilemap.WorldToCell(e.transform.position));
         var queue = new Queue<Vector3Int>();
         var cameFrom = new Dictionary<Vector3Int, Vector3Int>();
         queue.Enqueue(start);
@@ -71,8 +77,7 @@ public class forkerEnemy : MonoBehaviour
             {
                 Vector3Int next = cur + d;
                 if (cameFrom.ContainsKey(next)) continue;
-                if (Mathf.Abs(next.x - start.x) > maxSearchRange ||
-                    Mathf.Abs(next.y - start.y) > maxSearchRange) continue;
+                if (Mathf.Abs(next.x - start.x) > maxSearchRange || Mathf.Abs(next.y - start.y) > maxSearchRange) continue;
                 if (next != goal && (walls.HasTile(next) || occupied.Contains(next))) continue;
 
                 cameFrom[next] = cur;

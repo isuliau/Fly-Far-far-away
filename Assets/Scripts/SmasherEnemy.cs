@@ -3,11 +3,11 @@ using UnityEngine.Tilemaps;
 
 public class SmasherEnemy : MonoBehaviour
 {
-     public GameObject player;
+     public PlayerMovement player;
     private Tilemap tilemap, redtm; public TileBase red;
     private Vector3Int currplayerposition;
     public Vector3Int mystartingpos; 
-    public bool close;
+    public bool close, flipped;
      public GameObject lost;
 
     static readonly Vector3Int[] dirs =
@@ -16,7 +16,7 @@ public class SmasherEnemy : MonoBehaviour
     void Awake()
     {   
         
-        player = FindAnyObjectByType<PlayerMovement>().gameObject;
+        player = FindAnyObjectByType<PlayerMovement>();
         tilemap = GameObject.Find("Grid").gameObject.transform.GetChild(0).GetComponent<Tilemap>();
         redtm = GameObject.Find("Grid").gameObject.transform.GetChild(2).GetComponent<Tilemap>();
         lost = GameObject.Find("Canvas").gameObject.transform.GetChild(1).gameObject;
@@ -25,13 +25,17 @@ public class SmasherEnemy : MonoBehaviour
 
     public void MoveorAttack()
     {
-        currplayerposition = player.GetComponent<PlayerMovement>().currcell;
+        currplayerposition = player.currcell;
 
         close = Mathf.Abs(currplayerposition.x - mystartingpos.x) + Mathf.Abs(currplayerposition.y - mystartingpos.y) <= 2;
         foreach (var s in dirs) redtm.SetTile(s+mystartingpos,red);
-            if(close){ player.GetComponent<PlayerMovement>().Moveenabled = false;lost.SetActive(true);}
+        if(close){ player.GetComponent<PlayerMovement>().Moveenabled = false;lost.SetActive(true);}
         
     }
-
-   
+    public void MoveorInattack()
+    {
+        currplayerposition = player.currcell;
+        foreach (var s in dirs) redtm.SetTile(s+mystartingpos,null);
+    }
+    
 }
