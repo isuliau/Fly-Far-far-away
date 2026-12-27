@@ -28,33 +28,40 @@ public class forkerEnemy : MonoBehaviour
         myposnow = tilemap.WorldToCell(transform.position);
     }
 
-    public void MoveorAttack()
-    {
-        
-        
-        currplayerposition = player.GetComponent<PlayerMovement>().currcell;
+   private bool showDanger;
 
-        close = Mathf.Abs(currplayerposition.x - myposnow.x) + Mathf.Abs(currplayerposition.y - myposnow.y) == 1;
-        
-
-        if(!close){
-    Vector3Int? next = GetNextStep(myposnow, currplayerposition);
-    if (!next.HasValue) return;             
-    foreach (var d in dirs)redtm.SetTile(myposnow+d, null);
-    walls.SetTile(myposnow, null);         
-    transform.position = tilemap.GetCellCenterWorld(next.Value); myposnow= next.Value;
-    walls.SetTile(myposnow, blank);      
-    foreach (var d in dirs)redtm.SetTile(myposnow+d, red);
+public void MoveorAttack()
+{
+    showDanger = true;
+    currplayerposition = player.GetComponent<PlayerMovement>().currcell;
     close = Mathf.Abs(currplayerposition.x - myposnow.x) + Mathf.Abs(currplayerposition.y - myposnow.y) == 1;
-    }
-    if(close) {player.GetComponent<PlayerMovement>().Moveenabled = false;lost.SetActive(true);}
 
-        }
-    public void MoveorInattack()
+    if (!close)
     {
-        currplayerposition = player.GetComponent<PlayerMovement>().currcell;
-        foreach (var s in dirs) redtm.SetTile(s+myposnow,null);
+        Vector3Int? next = GetNextStep(myposnow, currplayerposition);
+        if (!next.HasValue) return;
+        transform.position = tilemap.GetCellCenterWorld(next.Value);
+        myposnow = next.Value;
+        close = Mathf.Abs(currplayerposition.x - myposnow.x) + Mathf.Abs(currplayerposition.y - myposnow.y) == 1;
     }
+
+    if (close)
+    {
+        player.GetComponent<PlayerMovement>().Moveenabled = false;
+        lost.SetActive(true);
+    }
+}
+
+public void MoveorInattack()
+{
+    showDanger = false;
+}
+
+public void DrawDanger()
+{
+    if (!showDanger) return;
+    foreach (var d in dirs) redtm.SetTile(myposnow + d, red);
+}
 
     Vector3Int? GetNextStep(Vector3Int start, Vector3Int goal)
     {

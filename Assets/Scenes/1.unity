@@ -2813,7 +2813,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Run out of moves and you lose
+  m_text: Run out of moves and you lose (this level doesnt have a move counter)
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 71b4ed0251c9a704a9c127385b4b7c12, type: 2}
   m_sharedMaterial: {fileID: 3518066947311614612, guid: 71b4ed0251c9a704a9c127385b4b7c12, type: 2}
@@ -3155,7 +3155,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &907394164
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3287,7 +3287,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 832ec1dbf7df1d346a985d6bbd20b7c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  movesleft: 99
+  movesleft: 2147483647
   movestext: {fileID: 907394165}
   loss: {fileID: 1137345900}
   player: {fileID: 2044649201}
@@ -77429,7 +77429,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Move with wasd or arrow keys
+  m_text: Move with wasd or arrow keys, zoom out with the scroll wheel
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 71b4ed0251c9a704a9c127385b4b7c12, type: 2}
   m_sharedMaterial: {fileID: 3518066947311614612, guid: 71b4ed0251c9a704a9c127385b4b7c12, type: 2}
@@ -77569,7 +77569,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 40.6, y: 8.9}
+  m_AnchoredPosition: {x: 4.6, y: 18.1}
   m_SizeDelta: {x: 51.0094, y: 8.0804}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1663745594
@@ -77721,6 +77721,7 @@ MonoBehaviour:
   red: {fileID: 11400000, guid: 24efd26186c79984fa5307ce99fcd398, type: 2}
   mystartingpos: {x: 8, y: -6, z: 0}
   close: 0
+  flipped: 0
   lost: {fileID: 0}
 --- !u!1 &1986676006
 GameObject:
@@ -78051,6 +78052,7 @@ MonoBehaviour:
   space: {fileID: 1001691132}
   walls: {fileID: 167544166}
   flag: {fileID: 1058746231}
+  redtm: {fileID: 1986676009}
   spacetilebase: {fileID: 11400000, guid: 79644a2f9cd2cad4384d21325051a9ec, type: 2}
   moves: {fileID: 907394167}
   movesdone: 0
@@ -78058,7 +78060,7 @@ MonoBehaviour:
   Moveenabled: 1
   records: {fileID: 0}
   mouseY: 20
-  maxCam: 50
+  maxCam: 100
   Mincam: 1
   currcell: {x: 0, y: 0, z: 0}
   winScreen: {fileID: 1485220608}
@@ -78082,6 +78084,7 @@ MonoBehaviour:
       Curvature: {x: 0, y: 0}
       BarrelClipping: 0
       Anamorphism: 0
+  powerup: 0
 --- !u!1 &2093925895
 GameObject:
   m_ObjectHideFlags: 0

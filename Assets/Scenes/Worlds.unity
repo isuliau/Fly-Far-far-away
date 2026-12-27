@@ -222380,6 +222380,10 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 0cc0d464-02f8-4653-b23d-e1869d04eefe
     m_ActionName: 'Move/E[/Keyboard/e]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 3e46a7f1-31c3-453f-8886-bf9364ef325e
+    m_ActionName: 'Move/ScrollWheel[/Mouse/scroll/y]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Move
@@ -222397,10 +222401,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9ea5ed5a783dff44aeb4db412b688ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovePlanet
-  howmanyplanets: 010000000200000001000000030000000400000003000000010000000200000001000000
+  howmanyplanets: 010000000300000001000000030000000400000003000000010000000200000001000000
   planet: {fileID: 501214716}
   newplanet: {fileID: 0}
-  records: {fileID: 630344346}
   distanceFromEachPlnaetx: 10
   yspaceforplanets: 30
   count: 0

@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 public class MovePlanet : MonoBehaviour
 {
     public int[] howmanyplanets;
-    public GameObject planet, newplanet; public Records records;
+    public GameObject planet, newplanet; 
     public float distanceFromEachPlnaetx, yspaceforplanets;
 
     public int count,id = 0;
@@ -31,16 +31,21 @@ public class MovePlanet : MonoBehaviour
             }
         }
         transform.position = grid[0][0].transform.position;
-        records = FindAnyObjectByType<Records>();
         }
-
+void Start()
+{
+    curX = Records.Instance.curx;
+    curY = 0;
+    transform.position = grid[curX][curY].transform.position;
+    id = grid[curX][curY].id;
+}
     public void Move(InputAction.CallbackContext context)
     {
         if (!context.performed) return;
 
         Vector2 input = context.ReadValue<Vector2>();
         if (Mathf.Abs(input.x) > Mathf.Abs(input.y))
-        {if(records.hardestxbeat < curX + (input.x > 0 ? 1 : -1)) return;
+        {if(Records.Instance.hardestxbeat < curX + (input.x > 0 ? 1 : -1)) return;
             int newX = curX + (input.x > 0 ? 1 : -1);
             if (newX < 0 || newX >= grid.Length) return;
             float currentHeight = grid[curX][curY].transform.position.y;
@@ -60,7 +65,7 @@ public class MovePlanet : MonoBehaviour
             if (newY < 0 || newY >= grid[curX].Length) return;
             curY = newY;
         }
-        else return;
+        else return;    
 
         
             transform.position = grid[curX][curY].transform.position;
@@ -69,7 +74,7 @@ public class MovePlanet : MonoBehaviour
     public void E(InputAction.CallbackContext context)
     {
         if (!context.performed) return;
-        records.curx = curX;
+        Records.Instance.curx = curX;
         SceneManager.LoadScene(id);
     }
     }
