@@ -7,7 +7,7 @@ Overall a good learning experience to understand concepts like BFS, tiles and ti
 
 Keep in mind the game is mostly unfinished so there could be bugs and unfinished sections. Note that there will be multiple weeks of submissions regarding this project.
 # Controls:
-WASD or arrow keys to move in menu, E to go enter a level. 
+WASD or arrow keys to move in menu, E to go enter a level, scroll to increase camera size. 
 
 # How to Run: 
 
