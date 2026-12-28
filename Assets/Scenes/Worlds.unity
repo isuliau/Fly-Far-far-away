@@ -222244,6 +222244,7 @@ MonoBehaviour:
   id: 0
   x: 0
   y: 0
+  color: 0
 --- !u!1 &630344345
 GameObject:
   m_ObjectHideFlags: 0
@@ -222401,7 +222402,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9ea5ed5a783dff44aeb4db412b688ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovePlanet
-  howmanyplanets: 010000000300000001000000030000000400000003000000010000000200000001000000
+  howmanyplanets: 01000000020000000100000001000000030000000200000001000000
+  color:
+  - {r: 0, g: 0, b: 0, a: 0}
+  - {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  - {r: 0, g: 1, b: 0, a: 1}
+  - {r: 1, g: 0.5019608, b: 0, a: 1}
+  - {r: 1, g: 0, b: 0, a: 1}
+  - {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
+  - {r: 1, g: 0.5019608, b: 0, a: 1}
+  - {r: 1, g: 0, b: 0, a: 1}
+  - {r: 1, g: 0, b: 1, a: 1}
+  - {r: 0, g: 1, b: 0, a: 1}
+  - {r: 0, g: 1, b: 0, a: 1}
+  - {r: 1, g: 0, b: 1, a: 1}
+  - {r: 0, g: 1, b: 0, a: 1}
+  - {r: 0, g: 1, b: 0, a: 1}
+  - {r: 0, g: 1, b: 0, a: 1}
+  - {r: 0, g: 1, b: 0, a: 1}
   planet: {fileID: 501214716}
   newplanet: {fileID: 0}
   distanceFromEachPlnaetx: 10

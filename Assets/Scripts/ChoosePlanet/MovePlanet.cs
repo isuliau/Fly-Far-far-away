@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 
 public class MovePlanet : MonoBehaviour
 {
-    public int[] howmanyplanets;
+    public int[] howmanyplanets; public Color[] color;
     public GameObject planet, newplanet; 
     public float distanceFromEachPlnaetx, yspaceforplanets;
 
@@ -28,6 +28,7 @@ public class MovePlanet : MonoBehaviour
                 pl.x = i;
                 pl.y = p;
                 grid[i][p] = pl;
+                pl.GetComponent<SpriteRenderer>().color = color[count];
             }
         }
         transform.position = grid[0][0].transform.position;

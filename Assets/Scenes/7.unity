@@ -16402,26 +16402,6 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 18, y: -2, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 1
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 19, y: -2, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 1
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
   - first: {x: 20, y: -2, z: 0}
     second:
       serializedVersion: 2
@@ -34576,15 +34556,15 @@ Tilemap:
   m_TileAssetArray:
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 3405
+  - m_RefCount: 3403
     m_Data: {fileID: 11400000, guid: a5b0cf3a957cb534fb9af64ff1a565bd, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 3405
+  - m_RefCount: 3403
     m_Data: {fileID: 2868539044483428322, guid: 05910f753e6835f408d9040c413ac20a, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 3405
+  - m_RefCount: 3403
     m_Data:
       e00: 1
       e01: 0
@@ -34603,7 +34583,7 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 3405
+  - m_RefCount: 3403
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
@@ -34772,7 +34752,7 @@ MonoBehaviour:
   blank: {fileID: 11400000, guid: 79644a2f9cd2cad4384d21325051a9ec, type: 2}
   red: {fileID: 11400000, guid: 24efd26186c79984fa5307ce99fcd398, type: 2}
   black: {fileID: 11400000, guid: 79644a2f9cd2cad4384d21325051a9ec, type: 2}
-  mystartingpos: {x: 17, y: -2, z: 0}
+  mystartingpos: {x: 19, y: -2, z: 0}
   myposnow: {x: 0, y: 0, z: 0}
   close: 0
   action: 0
@@ -111819,6 +111799,7 @@ MonoBehaviour:
   redtm: {fileID: 1986676009}
   spacetilebase: {fileID: 11400000, guid: 79644a2f9cd2cad4384d21325051a9ec, type: 2}
   moves: {fileID: 907394167}
+  fastmoves: {fileID: 0}
   movesdone: 0
   done: 0
   Moveenabled: 1
