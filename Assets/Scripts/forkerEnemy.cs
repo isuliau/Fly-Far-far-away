@@ -14,7 +14,7 @@ public class forkerEnemy : MonoBehaviour
      public GameObject lost;
 
     static readonly Vector3Int[] dirs =
-        { Vector3Int.up, Vector3Int.down, Vector3Int.left, Vector3Int.right };
+        { Vector3Int.up, Vector3Int.down, Vector3Int.left, Vector3Int.right, new Vector3Int(0,0,0) };
 
     void Awake()
     {   
